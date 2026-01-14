@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - AI Waste Assistant{% endblock %}
+
+{% block content %}
+    <div class="card p-5 shadow-lg">
+        <h1 class="card-title text-center text-primary fw-bold mb-4">Smart Sorting Starts Here ♻️</h1>
+        <p class="lead text-center text-muted mb-5">Harnessing the power of YOLOv8 to classify and recommend disposal for 7 key waste streams.</p>
+
+        <h3 class="mt-4 border-bottom pb-3 text-secondary">Our AI Process</h3>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="card h-100 p-4 bg-light">
+                    <i class="bi bi-camera-fill h2 text-primary"></i> <h4 class="mt-2 text-dark">1. Capture & Upload</h4>
+                    <p class="card-text text-muted">Submit an image of your waste item instantly.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 bg-light">
+                    <i class="bi bi-cpu-fill h2 text-primary"></i>
+                    <h4 class="mt-2 text-dark">2. Deep Learning Classification</h4>
+                    <p class="card-text text-muted">YOLOv8 detects and categorizes the item into 1 of 7 classes.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 bg-light">
+                    <i class="bi bi-map-fill h2 text-primary"></i>
+                    <h4 class="mt-2 text-dark">3. Disposal Guidance</h4>
+                    <p class="card-text text-muted">Get specific recycling instructions and local center links.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="{{ url_for('upload') }}" class="btn btn-primary btn-lg mx-3 shadow">Upload Image</a>
+            <a href="{{ url_for('webcam') }}" class="btn btn-outline-secondary btn-lg mx-3 shadow">Use Live Webcam</a>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <div class="card p-4 shadow-sm">
+        <h2 class="card-title text-success text-center mb-4">Project Dashboard (Mock Data)</h2>
+        <p class="lead text-center text-muted">Aggregated statistics based on the 7 waste categories.</p>
+
+        <h3 class="mt-4">Overall Statistics</h3>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="alert alert-primary text-center">
+                    <h5>Total Items Analyzed</h5>
+                    <p class="h3 mb-0">{{ data.total_uploads }}</p>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="alert alert-secondary text-center">
+                    <h5>Most Common Item</h5>
+                    <p class="h3 mb-0">{{ data.waste_breakdown[0].type | capitalize }}</p>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="mt-4 border-bottom pb-2">Waste Breakdown by Type</h3>
+        
+        {% set total = data.total_uploads %}
+        <div class="list-group">
+            {% for item in data.waste_breakdown %}
+            {% set percentage = (item.count / total * 100) | round(1) %}
+            <div class="list-group-item">
+                <div class="d-flex w-100 justify-content-between">
+                    <h6 class="mb-1 text-capitalize">{{ item.type }}</h6>
+                    <small class="fw-bold">{{ percentage }}%</small>
+                </div>
+                <div class="progress" role="progressbar" style="height: 15px;">
+                    <div class="progress-bar bg-success" style="width: {{ percentage }}%">
+                        {{ item.count }} items
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <p class="text-muted mt-4">* Data is currently simulated for demonstration purposes.</p>
+    </div>
+{% endblock %}

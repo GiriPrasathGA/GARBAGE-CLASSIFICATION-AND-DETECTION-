@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Live Webcam Detection{% endblock %}
+
+{% block content %}
+    <div class="content-box">
+        <h2>Live Waste Detection via Webcam</h2>
+        <p>Hold the waste item in front of your camera. The model will run real-time object detection and draw bounding boxes directly on the feed.</p>
+        
+        <div id="live-video-container">
+            <img id="video-feed" src="{{ url_for('stream') }}" alt="Live Video Feed">
+        </div>
+
+        <div id="realtime-results" style="margin-top: 20px;">
+            <h3>Real-time Summary (Conceptual)</h3>
+            <p><strong>Note:</strong> Since the `/stream` endpoint returns the video feed *with* boxes drawn, we don't need separate JS to process JSON here. The visual output is direct. For detailed JSON results, a more complex JS+API polling approach would be needed.</p>
+            <p><strong>Status:</strong> Live detection running. Look at the video feed for bounding boxes.</p>
+        </div>
+    </div>
+{% endblock %}

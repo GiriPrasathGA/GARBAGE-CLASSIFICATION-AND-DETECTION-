@@ -1,0 +1,87 @@
+/* static/css/style.css */
+
+/* Custom Colors: */
+:root {
+    --color-primary: #1E8449; /* Deep Green */
+    --color-secondary: #2C3E50; /* Deep Slate/Dark Blue */
+    --color-background: #F8F9FA; /* Off-White */
+    --color-text-light: #F8F9FA;
+    --color-text-dark: #343A40;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text-dark);
+}
+
+/* Header & Navigation */
+.navbar {
+    background-color: var(--color-secondary) !important; /* Dark Slate Header */
+    border-bottom: 3px solid var(--color-primary);
+}
+.navbar-brand, .nav-link {
+    color: var(--color-text-light) !important;
+    font-weight: 600;
+}
+.nav-link:hover {
+    color: var(--color-primary) !important;
+}
+
+/* Main Content Layout */
+.main-content {
+    padding-top: 30px;
+    padding-bottom: 80px;
+}
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom Element Styling */
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    transition: background-color 0.3s;
+}
+.btn-primary:hover {
+    background-color: #17A546; /* Slightly lighter green on hover */
+    border-color: #17A546;
+}
+
+/* Result Item Style */
+.prediction-item {
+    border-left: 5px solid var(--color-primary); /* Green highlight */
+    padding: 15px;
+    margin-top: 15px;
+    background-color: #EBF5FB; /* Very light blue/gray for contrast */
+    border-radius: 5px;
+}
+
+/* Video Feed */
+#video-feed {
+    max-width: 100%;
+    height: auto;
+    border: 5px solid var(--color-primary);
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(30, 132, 73, 0.5); /* Glowing effect */
+}
+
+/* Dashboard Bars */
+.progress-bar-custom {
+    background-color: var(--color-primary);
+}
+
+/* Footer */
+.footer {
+    padding: 1rem 0;
+    margin-top: 3rem;
+    background-color: var(--color-secondary);
+    color: var(--color-text-light);
+}
+.footer p {
+    margin-bottom: 0;
+}
